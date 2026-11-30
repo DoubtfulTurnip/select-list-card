@@ -1,0 +1,8 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>DoubtfulTurnip/.github:renovate-config"
+  ],
+  "forkProcessing": "enabled",
+  "automerge": false
+}
