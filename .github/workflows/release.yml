@@ -39,4 +39,25 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum -c select-list-card.js.sha256
-          gh release upload "$GITHUB_REF_NAME" select-list-card.js select-list-card.js.sha256 LICENSE.md --repo "$GITHUB_REPOSITORY"
+          assets="$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+          check_dir="$(mktemp -d)"
+          trap 'rm -rf "$check_dir"' EXIT
+          verify_asset() {
+            gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern "$1" --dir "$check_dir"
+            if ! cmp --silent "$1" "$check_dir/$1"; then
+              echo "Conflicting published asset: $1" >&2
+              exit 1
+            fi
+          }
+          # Verify every already-present asset before uploading anything missing.
+          for asset in select-list-card.js select-list-card.js.sha256 LICENSE.md; do
+            if grep -Fqx "$asset" <<< "$assets"; then
+              verify_asset "$asset"
+            fi
+          done
+          for asset in select-list-card.js select-list-card.js.sha256 LICENSE.md; do
+            if ! grep -Fqx "$asset" <<< "$assets"; then
+              gh release upload "$GITHUB_REF_NAME" "$asset" --repo "$GITHUB_REPOSITORY"
+              verify_asset "$asset"
+            fi
+          done
