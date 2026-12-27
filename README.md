@@ -12,7 +12,7 @@ The `input_select.select_option` service is called after the user clicks (select
 
 This is a fork of the original [Select List Card](https://github.com/mattieha/select-list-card) by [mattieha](https://github.com/mattieha). All credit for the original concept and implementation goes to the original author. This fork was created to address compatibility issues with recent Home Assistant updates, while also improving scrolling behavior and performance.
 
-This fork includes AI-assisted maintenance. Please test changes against your own Home Assistant configuration. Community contributions and experienced maintainers are welcome.
+I maintain this fork primarily for my own use, with substantial help from AI. I share it in the hope it may be useful to others; feedback is welcome. Please test changes against your own Home Assistant configuration. Community contributions and experienced maintainers are welcome.
 
 ## Why This Fork Exists
 
@@ -133,7 +133,7 @@ This fork is based on the excellent work by [mattieha](https://github.com/mattie
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+The project retains the original MIT licence and copyright notice (2019 Custom cards for Home Assistant), alongside the fork contributors notice. See [LICENSE.md](LICENSE.md).
 
 ---
 
