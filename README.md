@@ -1,20 +1,20 @@
 # Select List Card
 
-[![GitHub Release][releases-shield]][releases] 
-[![License][license-shield]](LICENSE.md)
-[![hacs_badge](https://img.shields.io/badge/HACS-default-orange.svg?style=for-the-badge)](https://github.com/custom-components/hacs)
+[![Latest release](https://img.shields.io/github/v/release/DoubtfulTurnip/select-list-card)](https://github.com/DoubtfulTurnip/select-list-card/releases/latest) [![Workflow status](https://github.com/DoubtfulTurnip/select-list-card/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/DoubtfulTurnip/select-list-card/actions/workflows/build.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE.md)
 
 Display the options of an `input_select` entity as a clickable list card.   
 In other words: the content of the dropdown menu is displayed as a card.  
 The `input_select.select_option` service is called after the user clicks (selects) an option.
 
-## 🙏 Credits
+**Contents:** [Credits](#credits) | [Why This Fork Exists](#why-this-fork-exists) | [Use Cases](#use-cases) | [Using the Card](#using-the-card) | [Installation](#installation) | [Contributing](#contributing) | [License](#license)
+
+## Credits
 
 This is a fork of the original [Select List Card](https://github.com/mattieha/select-list-card) by [mattieha](https://github.com/mattieha). All credit for the original concept and implementation goes to the original author. This fork was created to address compatibility issues with recent Home Assistant updates, while also improving scrolling behavior and performance.
 
-I should note, I am not a programmer, this repo was forked from someone who knows what they were doing. Most of these updates and changes have been provided by AI so please ensure you do your own testing. This all seems to work very well for my own needs and while I am more than happy to try and maintain this, I may not be very good at it. I am more than happy to be 'replaced' by someone who has more experience but for now, I will do my best to ensure this card continues to work as expected. All hail Claude!
+This fork includes AI-assisted maintenance. Please test changes against your own Home Assistant configuration. Community contributions and experienced maintainers are welcome.
 
-## 🔧 Why This Fork Exists
+## Why This Fork Exists
 
 The original Select List Card stopped working after Home Assistant 2025.5 due to the removal of Polymer components and `paper-*` CSS variables. This fork addresses the compatibility issues and ensures the card continues to work with modern Home Assistant versions.
 
@@ -25,7 +25,7 @@ The original Select List Card stopped working after Home Assistant 2025.5 due to
 
 ![List animation][card-scroll-gif]
 
-## 🎯 Use Cases
+## Use Cases
 
 - Select with too many options to show in dropdown
 - Options with long titles that need full visibility
@@ -33,7 +33,7 @@ The original Select List Card stopped working after Home Assistant 2025.5 due to
 - Avoid the dropdown menu interaction entirely
 - Better accessibility for touch interfaces
 
-## 🎨 Using the Card
+## Using the Card
 
 ### Visual Editor
 
@@ -83,13 +83,13 @@ truncate: false         # Show full text for long options
 scroll_behavior: auto   # Instant scrolling for quick selection
 ```
 
-## 📦 Installation
+## Installation
 
 ### HACS (Recommended)
 
 1. Ensure [HACS][hacs] is installed
 2. Go to HACS → Frontend
-3. Search for "Select List Card"
+3. Search for "Select List Card". If it is not listed, add this repository as a custom HACS dashboard repository first
 4. Click Install
 5. Restart Home Assistant
 6. Add the card to your dashboard
@@ -117,7 +117,7 @@ scroll_behavior: auto   # Instant scrolling for quick selection
 
 
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please:
 
@@ -131,7 +131,7 @@ Contributions are welcome! Please:
 
 This fork is based on the excellent work by [mattieha](https://github.com/mattieha). Consider contributing to the [original repository](https://github.com/mattieha/select-list-card) as well if your improvements are applicable to the original codebase.
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
 
@@ -139,10 +139,6 @@ This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md
 
 <!-- References -->
 [hacs]: https://hacs.xyz
-[visual-editor]: https://raw.githubusercontent.com/DoubtfulTurnip/select-list-card/master/assets/visual_editor.png
-[card-scroll-gif]: https://raw.githubusercontent.com/DoubtfulTurnip/select-list-card/master/assets/card_scroll.gif
+[visual-editor]: assets/visual_editor.png
+[card-scroll-gif]: assets/card_scroll.gif
 [latest-release]: https://github.com/DoubtfulTurnip/select-list-card/releases/latest
-[add-translation]: https://github.com/DoubtfulTurnip/select-list-card/issues
-[releases-shield]: https://img.shields.io/github/release/DoubtfulTurnip/select-list-card.svg?style=for-the-badge
-[releases]: https://github.com/DoubtfulTurnip/select-list-card/releases
-[license-shield]: https://img.shields.io/github/license/DoubtfulTurnip/select-list-card.svg?style=for-the-badge
