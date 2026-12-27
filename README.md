@@ -6,7 +6,7 @@ Display the options of an `input_select` entity as a clickable list card.
 In other words: the content of the dropdown menu is displayed as a card.  
 The `input_select.select_option` service is called after the user clicks (selects) an option.
 
-**Contents:** [Credits](#credits) | [Why This Fork Exists](#why-this-fork-exists) | [Use Cases](#use-cases) | [Using the Card](#using-the-card) | [Installation](#installation) | [Contributing](#contributing) | [License](#license)
+**Contents:** [Credits](#credits) | [Why This Fork Exists](#why-this-fork-exists) | [Use Cases](#use-cases) | [Using the Card](#using-the-card) | [Installation](#installation) | [Contributing](#contributing) | [License](#license) | [Release downloads](#release-downloads)
 
 ## Credits
 
@@ -142,3 +142,7 @@ The project retains the original MIT licence and copyright notice (2019 Custom c
 [visual-editor]: assets/visual_editor.png
 [card-scroll-gif]: assets/card_scroll.gif
 [latest-release]: https://github.com/DoubtfulTurnip/select-list-card/releases/latest
+
+## Release downloads
+
+Future [versioned releases](https://github.com/DoubtfulTurnip/select-list-card/releases) include the existing HACS-compatible `select-list-card.js` asset, its SHA-256 checksum and the original MIT licence. To verify a manual download when the checksum is available, run `sha256sum -c select-list-card.js.sha256`.
