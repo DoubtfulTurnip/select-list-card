@@ -5,25 +5,38 @@ on:
     types: [published]
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: select-list-release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
+    if: github.repository == 'DoubtfulTurnip/select-list-card' && github.ref_type == 'tag'
     name: Prepare release
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      
-      - name: Validate JavaScript syntax
-        run: |
-          node -c select-list-card.js
-          echo "JavaScript syntax validation passed"
-
-      - name: Upload build file to release
-        uses: svenstaro/upload-release-action@29e53e917877a24fad85510ded594ab3c9ca12de # v2
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: select-list-card.js
-          asset_name: select-list-card.js
-          tag: ${{ github.ref }}
-          overwrite: true
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate version and JavaScript syntax
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          git merge-base --is-ancestor HEAD "refs/remotes/origin/$DEFAULT_BRANCH"
+          node -c select-list-card.js
+          sha256sum select-list-card.js > select-list-card.js.sha256
+      - name: Upload download, checksum and original licence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum -c select-list-card.js.sha256
+          gh release upload "$GITHUB_REF_NAME" select-list-card.js select-list-card.js.sha256 LICENSE.md --repo "$GITHUB_REPOSITORY"
