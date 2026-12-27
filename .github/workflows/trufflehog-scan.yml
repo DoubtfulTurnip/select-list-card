@@ -7,6 +7,6 @@ on:
 
 jobs:
   trufflehog:
-    uses: DoubtfulTurnip/.github/.github/workflows/trufflehog-scan.yml@5827be5f9c7a88d9bea58ca0886809f41e199bb9 # main
+    uses: DoubtfulTurnip/.github/.github/workflows/trufflehog-scan.yml@4c8646b8c05bcec6d5eda836ebf7d21c9ddf7a83 # main
     permissions:
       contents: read
